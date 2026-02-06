@@ -1,35 +1,26 @@
 package es.studium.practica;
 
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+// Registra esta clase como un Bean en Spring con el ID "casa1"
 @Component("casa1")
 public class Casa {
 
-    /*
-     * SE UTILIZA @VALUE PARA ASIGNAR EL VALOR DE NOMBRE A LA CASA
-     * DESDE EL ARCHIVO EXTERNO PROPIEDADES.
-     * LO HAGO ASÍ PORQUE ESTE SERÁ EL VALOR POR DEFECTO DE CASA.
-     */
+    // Inyecta el valor definido en el archivo de propiedades externo (nombre.casa)
     @Value("${nombre.casa}")
     private String nombreCasa;
 
-    /*
-     * SE UTILIZA @AUTOWIRED PARA INYECTAR AUTOMÁTICAMENTE LA LISTA DE HABITACIONES
-     * DEFINIDA COMO BEAN EN EL CONTENEDOR DE SPRING.
-     * * @QUALIFIER INDICA QUÉ BEAN CONCRETO DEBE INYECTARSE.
-     */
+    // Inyecta automáticamente la lista de habitaciones
     @Autowired
+    // Especifica exactamente qué bean de la configuración (XML) debe usarse aquí
     @Qualifier("habitacionesCasa")
     private List<Habitacion> habitaciones;
 
-    /*
-     * SE INYECTA EL BEAN DE TIPO PERSONA QUE ACTUARÁ COMO *PROPIETARIO* DE LA CASA
-     */
+    // Inyecta el bean 'propietarioPersona' como dueño de la casa
     @Autowired
     @Qualifier("propietarioPersona") 
     private Persona propietario;
@@ -38,7 +29,7 @@ public class Casa {
         nombreCasa = "";
     }
 
-    // Getters y Setters
+    // Métodos de acceso a los atributos
     public String getNombreCasa() { return nombreCasa; }
     public void setNombreCasa(String nombreCasa) { this.nombreCasa = nombreCasa; }
 

@@ -9,6 +9,7 @@ public class Habitacion {
     private String pisoHabitacion; 
     private Boolean tieneVentana;
 
+    // Asigna automáticamente el bean 'inquilino' a cualquier habitación creada
     @Autowired
     @Qualifier("inquilino")
     private Persona inquilino;
@@ -19,7 +20,6 @@ public class Habitacion {
     public String getNombreHabitacion() { return nombreHabitacion; }
     public void setNombreHabitacion(String nombreHabitacion) { this.nombreHabitacion = nombreHabitacion; }
 
-    // CAMBIO: Getters y Setters actualizados a String
     public String getPisoHabitacion() { return pisoHabitacion; }
     public void setPisoHabitacion(String pisoHabitacion) { this.pisoHabitacion = pisoHabitacion; }
 
