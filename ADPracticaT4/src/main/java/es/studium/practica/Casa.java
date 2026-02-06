@@ -31,7 +31,7 @@ public class Casa {
      * SE INYECTA EL BEAN DE TIPO PERSONA QUE ACTUARÁ COMO *PROPIETARIO* DE LA CASA
      */
     @Autowired
-    @Qualifier("propietarioPersona") // Necesario para distinguir entre inquilino y propietario
+    @Qualifier("propietarioPersona") 
     private Persona propietario;
 
     public Casa() {

@@ -16,7 +16,7 @@
     <context:property-placeholder location="classpath:datos.properties"/>
 
     <bean id="inquilino" class="es.studium.practica.Persona">
-        <property name="nombre" value="Sergio"/>
+        <property name="nombre" value="Andres"/>
     </bean>
 
     <bean id="propietarioPersona" class="es.studium.practica.Persona">
@@ -26,12 +26,12 @@
     <util:list id="habitacionesCasa" value-type="es.studium.practica.Habitacion">
         <bean class="es.studium.practica.Habitacion">
             <property name="nombreHabitacion" value="Dormitorio"/>
-            <property name="pisoHabitacion" value="1"/>
+            <property name="pisoHabitacion" value="planta 1"/>
             <property name="tieneVentana" value="true"/>
         </bean>
         <bean class="es.studium.practica.Habitacion">
-            <property name="nombreHabitacion" value="Despacho"/>
-            <property name="pisoHabitacion" value="2"/>
+            <property name="nombreHabitacion" value="Sala de estar"/>
+            <property name="pisoHabitacion" value="planta 2"/>
             <property name="tieneVentana" value="true"/>
         </bean>
     </util:list>
