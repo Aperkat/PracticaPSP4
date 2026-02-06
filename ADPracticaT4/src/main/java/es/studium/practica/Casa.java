@@ -59,6 +59,7 @@ public class Casa {
             sb.append(habitaciones.get(i));
             if (i < habitaciones.size() - 1) sb.append(",\n");
         }
+        
         sb.append("]");
         return sb.toString();
     }
